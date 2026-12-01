@@ -4,7 +4,7 @@ Sistema web para escritórios de advocacia organizarem **clientes, processos, pr
 
 ## 🛠️ Tecnologias
 
-- Python 3 + Django 6
+- Django Framework
 - MySQL
 - HTML, CSS e templates do Django
 - python-decouple (variáveis de ambiente)
