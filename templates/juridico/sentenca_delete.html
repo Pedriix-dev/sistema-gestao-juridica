@@ -1,0 +1,19 @@
+{% extends "_layout1.html" %}
+
+{% block content %}
+<div class="card mt-3">
+    <div class="card-header">
+        <h5 class="card-title">Excluir Sentença</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <p>Você tem certeza que deseja excluir:</p>
+            {# {{ object }} usa o __str__ do model #}
+            <p><strong>{{ object }}</strong></p>
+            <button type="submit" class="btn btn-danger">Excluir</button>
+            <a href="#" onclick="history.back(); return false;" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "_layout1.html" %}
+
+{% block head_title %}
+    Clientes
+{% endblock %}
+
+{% block content %}
+    <h1>Clientes</h1>
+
+    <a href="{% url 'cadastrar_cliente' %}" class="btn btn-dark mb-3">Novo Cliente</a>
+
+    {# formulário de filtro, o method get coloca o que eu digitei na URL #}
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4">
+            {# o value faz o texto continuar no campo depois de filtrar #}
+            <input type="text" name="nome" class="form-control" placeholder="Nome" value="{{ request.GET.nome }}">
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="email" class="form-control" placeholder="E-mail" value="{{ request.GET.email }}">
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-dark">Filtrar</button>
+            {# o Limpar é só um link pra lista sem nenhum filtro #}
+            <a href="{% url 'clientes' %}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td>{{ cliente.nome }}</td>
+                <td>{{ cliente.telefone }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>
+                    <a href="{% url 'editar_cliente' cliente.id %}" class="btn btn-sm btn-primary">Editar</a>
+                    {# só o admin vê o botão de excluir #}
+                    {% if user.eh_admin %}
+                        <a href="{% url 'excluir_cliente' cliente.id %}" class="btn btn-sm btn-danger">Excluir</a>
+                    {% endif %}
+                    <a href="{% url 'detalhe_cliente' cliente.id %}" class="btn btn-outline-info btn-sm">Detalhes</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

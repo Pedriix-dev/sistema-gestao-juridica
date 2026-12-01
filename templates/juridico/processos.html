@@ -1,0 +1,65 @@
+{% extends "_layout1.html" %}
+{% block head_title %}
+    Processos
+{% endblock %}
+{% block content %}
+    <h1>Processos</h1>
+    <a href="{% url 'cadastrar_processo' %}" class="btn btn-dark mb-3">Novo Processo</a>
+
+    {# filtro: o method get coloca o que eu escolhi na URL #}
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <input type="text" name="numero" class="form-control" placeholder="Número" value="{{ request.GET.numero }}">
+        </div>
+        <div class="col-md-3">
+            <select name="cliente" class="form-select">
+                <option value="">Todos os clientes</option>
+                {% for c in lista_clientes %}
+                    <option value="{{ c.id }}">{{ c.nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="tipo" class="form-select">
+                <option value="">Todos os tipos</option>
+                {% for t in lista_tipos %}
+                    <option value="{{ t.id }}">{{ t.nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-dark">Filtrar</button>
+            <a href="{% url 'listar_processos' %}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Cliente</th>
+                <th>Tipo de Processo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for processo in processos %}
+            <tr>
+                <td>{{ processo.numero }}</td>
+                {# chave estrangeira: do processo vou até o cliente e até o tipo #}
+                <td>{{ processo.cliente.nome }}</td>
+                <td>{{ processo.tipo_processo.nome }}</td>
+                    <td>
+                        <a href="{% url 'editar_processo' processo.id %}" class="btn btn-sm btn-primary">Editar</a>
+                        {% if user.eh_admin %}
+                        <a href="{% url 'excluir_processo' processo.id %}" class="btn btn-sm btn-danger">Excluir</a>
+                        {% endif %}
+                        <a href="{% url 'detalhe_processo' processo.id %}" class="btn btn-sm btn-info">Detalhes</a>
+                    </td>
+                
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

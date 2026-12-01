@@ -1,0 +1,32 @@
+{% extends "_layout1.html" %}
+
+{% block content %}
+{# card do bootstrap pra mostrar os dados do cliente #}
+<div class="card mt-3">
+    <div class="card-header">
+        <h5 class="card-title">{{ cliente.nome }}</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Telefone:</strong> {{ cliente.telefone }}</p>
+        <p><strong>E-mail:</strong> {{ cliente.email }}</p>
+
+        {# aqui aparecem os processos do cliente, é o meu 1:N #}
+        <h6 class="mt-4">Processos deste cliente</h6>
+        {% if processos %}
+            <ul>
+                {% for p in processos %}
+                    <li>{{ p.numero }} - {{ p.tipo_processo }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhum processo cadastrado.</p>
+        {% endif %}
+
+        <a href="{% url 'editar_cliente' pk=cliente.pk %}" class="btn btn-outline-warning">Editar</a>
+        {% if user.eh_admin %}
+            <a href="{% url 'excluir_cliente' cliente.id %}" class="btn btn-danger">Excluir</a>
+        {% endif %}
+        <a href="{% url 'clientes' %}" class="btn btn-outline-secondary">Voltar</a>
+    </div>
+</div>
+{% endblock %}

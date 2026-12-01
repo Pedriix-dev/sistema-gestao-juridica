@@ -1,0 +1,61 @@
+{% extends "_layout1.html" %}
+{% block head_title %}
+    Prazos
+{% endblock %}
+{% block content %}
+    <h1>Prazos</h1>
+    <a href="{% url 'cadastrar_prazo' %}" class="btn btn-dark mb-3">Novo Prazo</a>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <select name="processo" class="form-select">
+                <option value="">Todos os processos</option>
+                {% for p in lista_processos %}
+                    <option value="{{ p.id }}">{{ p.numero }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            {# o type date mostra o calendário #}
+            <input type="date" name="data_de" class="form-control" value="{{ request.GET.data_de }}">
+        </div>
+        <div class="col-md-2">
+            <input type="date" name="data_ate" class="form-control" value="{{ request.GET.data_ate }}">
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-dark">Filtrar</button>
+            <a href="{% url 'listar_prazos' %}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Processo</th>
+                <th>Cliente</th>
+                <th>Data de Início</th>
+                <th>Dias Úteis</th>
+                <th>Data Final</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prazo in prazos %}
+            <tr>
+                <td>{{ prazo.processo.numero }}</td>
+                <td>{{ prazo.processo.cliente.nome }}</td>
+                <td>{{ prazo.data_inicio|date:"d/m/Y" }}</td>
+                <td>{{ prazo.dias_uteis }}</td>
+                <td>{{ prazo.data_final|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'editar_prazo' prazo.id %}" class="btn btn-sm btn-primary">Editar</a>
+                        {% if user.eh_admin %}
+                        <a href="{% url 'excluir_prazo' prazo.id %}" class="btn btn-sm btn-danger">Excluir</a>
+                        {% endif %}
+                    </td>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

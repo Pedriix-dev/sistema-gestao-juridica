@@ -1,0 +1,14 @@
+# arquivo com a senha do banco, nunca subir
+.env
+
+# ambiente virtual
+ambiente/
+venv/
+.venv/
+
+# arquivos gerados pelo python
+__pycache__/
+*.pyc
+
+db.sqlite3
+*.zip

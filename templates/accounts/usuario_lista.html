@@ -1,0 +1,58 @@
+{% extends "_layout1.html" %}
+{% block head_title %}
+    Usuários
+{% endblock %}
+{% block content %}
+    <h1>Usuários</h1>
+
+    {# filtros: nome de usuário, nível e ativo #}
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <input type="text" name="busca" class="form-control" placeholder="Nome de usuário" value="{{ request.GET.busca }}">
+        </div>
+        <div class="col-md-3">
+            <select name="nivel" class="form-select">
+                <option value="">Todos os níveis</option>
+                <option value="admin">Administrador</option>
+                <option value="user">Usuário</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="ativo" class="form-select">
+                <option value="">Ativos e inativos</option>
+                <option value="1">Só ativos</option>
+                <option value="0">Só inativos</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-dark">Filtrar</button>
+            <a href="{% url 'lista_usuarios' %}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Usuário</th>
+                <th>E-mail</th>
+                <th>Nível</th>
+                <th>Ativo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+                {# get_nivel_display mostra o texto bonito do choices #}
+                <td>{{ u.get_nivel_display }}</td>
+                <td>{% if u.is_active %}Sim{% else %}Não{% endif %}</td>
+                <td>
+                    <a href="{% url 'editar_usuario' u.id %}" class="btn btn-sm btn-primary">Editar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

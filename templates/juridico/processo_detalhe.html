@@ -1,0 +1,79 @@
+{% extends "_layout1.html" %}
+
+{% block head_title %}
+    Detalhes do Processo
+{% endblock %}
+
+{% block content %}
+{# dados do processo e as chaves estrangeiras (cliente e tipo) #}
+<div class="card mt-3">
+    <div class="card-header">
+        <h5 class="card-title">Processo {{ processo.numero }}</h5>
+    </div>
+    <div class="card-body">
+        {# 1:N: o processo pertence a UM cliente e a UM tipo #}
+        {# processo.cliente.nome vai até a tabela do cliente pela chave estrangeira #}
+        <p><strong>Cliente:</strong>
+            <a href="{% url 'detalhe_cliente' processo.cliente.pk %}">{{ processo.cliente.nome }}</a>
+        </p>
+        <p><strong>Tipo:</strong> {{ processo.tipo_processo.nome }}</p>
+        <a href="{% url 'editar_processo' processo.pk %}" class="btn btn-outline-primary btn-sm">Editar</a>
+        <a href="{% url 'listar_processos' %}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+    </div>
+</div>
+
+{# 1:1: o processo tem no máximo UMA sentença #}
+<div class="card mt-3">
+    <div class="card-header">
+        <h6 class="card-title mb-0">Sentença</h6>
+    </div>
+    <div class="card-body">
+        {% if sentenca %}
+            <p><strong>Data:</strong> {{ sentenca.data|date:"d/m/Y" }}</p>
+            {# get_resultado_display mostra o texto bonito do choices #}
+            <p><strong>Resultado:</strong> {{ sentenca.get_resultado_display }}</p>
+            <p><strong>Descrição:</strong> {{ sentenca.descricao }}</p>
+            <a href="{% url 'editar_sentenca' sentenca.pk %}" class="btn btn-outline-primary btn-sm">Editar sentença</a>
+        {% if user.eh_admin %}
+            <a href="{% url 'excluir_sentenca' sentenca.pk %}" class="btn btn-outline-danger btn-sm">Excluir sentença</a>
+        {% endif %}
+            
+        {% else %}
+            <p>Este processo ainda não tem sentença.</p>
+            <a href="{% url 'cadastrar_sentenca' processo.pk %}" class="btn btn-dark btn-sm">Cadastrar sentença</a>
+        {% endif %}
+    </div>
+</div>
+
+{# prazos do processo (1:N) #}
+<div class="card mt-3">
+    <div class="card-header">
+        <h6 class="card-title mb-0">Prazos</h6>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for pz in prazos %}
+            <li class="list-group-item">
+                {{ pz.data_inicio|date:"d/m/Y" }} + {{ pz.dias_uteis }} dias úteis =
+                <strong>{{ pz.data_final|date:"d/m/Y" }}</strong>
+            </li>
+        {% empty %}
+            {# o empty aparece quando a lista está vazia #}
+            <li class="list-group-item">Nenhum prazo.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{# andamentos do processo (1:N) #}
+<div class="card mt-3 mb-4">
+    <div class="card-header">
+        <h6 class="card-title mb-0">Andamentos</h6>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for a in andamentos %}
+            <li class="list-group-item">{{ a.data|date:"d/m/Y" }} - {{ a.descricao }}</li>
+        {% empty %}
+            <li class="list-group-item">Nenhum andamento.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

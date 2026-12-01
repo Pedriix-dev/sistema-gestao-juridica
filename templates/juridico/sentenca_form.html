@@ -1,0 +1,18 @@
+{% extends "_layout1.html" %}
+
+{% block content %}
+{# esse mesmo template serve pra cadastrar e editar, o título vem da view #}
+<div class="card mt-3">
+    <div class="card-header">
+        <h5 class="card-title">{{ titulo }}</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-dark">Salvar</button>
+            <a href="#" onclick="history.back(); return false;" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

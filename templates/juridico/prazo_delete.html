@@ -1,0 +1,19 @@
+{% extends "_layout1.html" %}
+{% block head_title %}
+    Excluir Prazo
+{% endblock %}
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title">Excluir Prazo</h5>
+        </div>
+        <div class="card-body">
+            <p>Tem certeza que deseja excluir o prazo do processo "{{ object.processo }}"?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Excluir</button>
+                <a href="{% url 'listar_prazos' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

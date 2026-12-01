@@ -1,0 +1,22 @@
+{% extends "_layout1.html" %}
+
+{% block head_title %}
+    Excluir Cliente
+{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title">Excluir Cliente</h5>
+        </div>
+        <div class="card-body">
+            {# object é o cliente que veio da view, passado no context #}
+            <p>Tem certeza que deseja excluir "{{ object.nome }}"?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Excluir</button>
+                <a href="{% url 'clientes' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

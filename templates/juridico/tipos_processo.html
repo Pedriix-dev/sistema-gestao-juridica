@@ -1,0 +1,42 @@
+{% extends "_layout1.html" %}
+{% block head_title %}
+    Tipos de Processo
+{% endblock %}
+{% block content %}
+    <h1>Tipos de Processo</h1>
+    <a href="{% url 'cadastrar_tipo' %}" class="btn btn-dark mb-3">Novo Tipo de Processo</a>
+    <form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text" name="nome" class="form-control" placeholder="Nome do tipo" value="{{ request.GET.nome }}">
+    </div>
+    <div class="col-md-6">
+        <button type="submit" class="btn btn-dark">Filtrar</button>
+        <a href="{% url 'listar_tipos' %}" class="btn btn-outline-secondary">Limpar</a>
+    </div>
+</form>
+</form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tipo in tipos %}
+            <tr>
+                <td>{{ tipo.nome }}</td>
+                
+                    <td>
+                        <a href="{% url 'editar_tipo' tipo.id %}" class="btn btn-sm btn-primary">Editar</a>
+                        {% if user.eh_admin %}
+                        <a href="{% url 'excluir_tipo' tipo.id %}" class="btn btn-sm btn-danger">Excluir</a>
+                        {% endif %}
+                    </td>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

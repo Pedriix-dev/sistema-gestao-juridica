@@ -1,0 +1,55 @@
+{% extends "_layout1.html" %}
+{% block head_title %}
+    Andamentos
+{% endblock %}
+{% block content %}
+    <h1>Andamentos</h1>
+    <a href="{% url 'cadastrar_andamento' %}" class="btn btn-dark mb-3">Novo Andamento</a>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <select name="processo" class="form-select">
+                <option value="">Todos os processos</option>
+                {% for p in lista_processos %}
+                    <option value="{{ p.id }}">{{ p.numero }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="descricao" class="form-control" placeholder="Texto da descrição" value="{{ request.GET.descricao }}">
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-dark">Filtrar</button>
+            <a href="{% url 'listar_andamentos' %}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Processo</th>
+                <th>Cliente</th>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for andamento in andamentos %}
+            <tr>
+                <td>{{ andamento.processo.numero }}</td>
+                <td>{{ andamento.processo.cliente.nome }}</td>
+                <td>{{ andamento.data|date:"d/m/Y" }}</td>
+                <td>{{ andamento.descricao }}</td>
+                    <td>
+                        <a href="{% url 'editar_andamento' andamento.id %}" class="btn btn-sm btn-primary">Editar</a>
+                        {% if user.eh_admin %}
+                        <a href="{% url 'excluir_andamento' andamento.id %}" class="btn btn-sm btn-danger">Excluir</a>
+                        {% endif %}
+                    </td>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
