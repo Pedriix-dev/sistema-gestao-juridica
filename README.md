@@ -2,8 +2,6 @@
 
 Sistema web para escritórios de advocacia organizarem **clientes, processos, prazos, andamentos e sentenças**, com **cálculo automático da data final dos prazos** em dias úteis.
 
-Projeto desenvolvido na disciplina de Programação Avançada II, no curso de Análise e Desenvolvimento de Sistemas do UniSALESIANO (Araçatuba/SP).
-
 ## 🛠️ Tecnologias
 
 - Python 3 + Django 6
